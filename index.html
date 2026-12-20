@@ -2,129 +2,153 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DEAL INDIA - सबसे कम दाम, हर दिन नई डील</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEAL INDIA | सबसे सस्ता सामान</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f5f5f5;color:#333}
-header{background:#e40046;color:white;padding:12px 4%;position:sticky;top:0;z-index:10}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-size:27px;font-weight:bold}
-.search{display:flex;flex:1;max-width:600px}
-.search input{width:100%;padding:12px;border:0;border-radius:4px 0 0 4px}
-.search button{padding:12px 18px;border:0;background:#333;color:white}
-.cartbtn{background:white;color:#e40046;border:0;padding:12px;border-radius:4px;font-weight:bold}
-nav{background:white;padding:12px 4%;display:flex;gap:22px;overflow:auto;white-space:nowrap}
-nav a{color:#333;text-decoration:none;font-weight:bold}
-.banner{margin:15px auto;background:linear-gradient(120deg,#e40046,#ff7b00);color:white;padding:35px 20px;text-align:center;width:94%;border-radius:8px}
-.banner h1{font-size:30px;margin-bottom:10px}
-.banner p{font-size:17px}
-.container{width:94%;margin:auto}
-.section-title{margin:22px 0 15px;font-size:22px}
-.categories{display:flex;gap:12px;overflow:auto}
-.cat{background:white;min-width:110px;padding:20px 10px;text-align:center;border-radius:7px;cursor:pointer}
-.cat span{font-size:30px;display:block;margin-bottom:8px}
+.top{background:#c9003b;color:white;padding:8px 4%;font-size:12px;display:flex;justify-content:space-between}
+header{background:#e40046;padding:15px 4%;color:white;position:sticky;top:0;z-index:10}
+.head{display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:bold;white-space:nowrap}
+.search{display:flex;flex:1;max-width:650px}
+.search input{width:100%;padding:13px;border:0;outline:none}
+.search button{padding:13px 20px;background:#333;color:white;border:0}
+.cartbtn{padding:12px;background:white;color:#e40046;border:0;font-weight:bold}
+nav{background:white;padding:14px 4%;display:flex;gap:25px;overflow:auto;white-space:nowrap}
+nav button{border:0;background:none;font-weight:bold;cursor:pointer}
+.container{max-width:1250px;margin:auto;padding:15px}
+.banner{background:linear-gradient(110deg,#e40046,#ff7848);color:white;padding:45px 25px;border-radius:5px;display:flex;justify-content:space-between;align-items:center}
+.banner h1{font-size:38px;margin-bottom:12px}
+.banner p{font-size:18px;margin-bottom:15px}
+.banner button{padding:12px 25px;border:0;color:#e40046;font-weight:bold;cursor:pointer}
+.banner .emoji{font-size:85px}
+.title{font-size:22px;margin:25px 0 15px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cat{background:white;text-align:center;padding:20px 5px;cursor:pointer;border-radius:5px}
+.cat span{display:block;font-size:35px;margin-bottom:8px}
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.card{background:white;padding:12px;border-radius:7px;box-shadow:0 1px 5px #ddd}
-.card img{width:100%;height:160px;object-fit:contain}
-.card h3{font-size:15px;margin:10px 0}
-.price{color:#e40046;font-weight:bold;font-size:19px}
-.old{text-decoration:line-through;color:#888;font-size:13px;margin-left:5px}
-.card button{background:#e40046;color:white;border:0;padding:10px;width:100%;margin-top:10px;border-radius:4px}
-#cartBox,#checkout{display:none;background:white;padding:18px;margin:20px auto;border-radius:8px}
-#cartItems p{padding:8px;border-bottom:1px solid #ddd}
-input,textarea{padding:12px;width:100%;margin:7px 0;border:1px solid #ccc;border-radius:4px}
-.action{background:#e40046;color:white;border:0;padding:12px 20px;border-radius:4px;margin-top:10px}
-footer{background:#222;color:white;text-align:center;padding:25px;margin-top:30px}
-@media(max-width:700px){
+.card{background:white;padding:12px;border:1px solid #eee;border-radius:4px}
+.card img{width:100%;height:175px;object-fit:contain}
+.card h3{font-size:14px;margin:10px 0;height:34px}
+.price{font-size:20px;font-weight:bold;color:#222}
+.old{text-decoration:line-through;color:#999;font-size:13px;margin-left:5px}
+.discount{color:green;font-size:13px;margin-top:6px}
+.btn{background:#e40046;color:white;border:0;padding:11px;width:100%;margin-top:10px;cursor:pointer}
+.panel{background:white;padding:20px;margin-top:20px;border-radius:5px;display:none}
+.item{padding:12px 0;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;gap:10px}
+input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:3px}
+footer{background:#222;color:white;padding:35px 5%;margin-top:35px}
+footer h2{color:#ff4778;margin-bottom:10px}
+footer p{margin-top:8px;font-size:13px}
+.loading{text-align:center;padding:30px}
+@media(max-width:750px){
 .products{grid-template-columns:repeat(2,1fr)}
+.categories{grid-template-columns:repeat(3,1fr)}
+.banner{padding:25px 15px}
+.banner h1{font-size:25px}
+.banner p{font-size:14px}
+.banner .emoji{font-size:45px}
 .card img{height:130px}
-.banner h1{font-size:23px}
-.logo{font-size:22px}
+.logo{font-size:23px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
 <div class="top">
-<div class="logo">DEAL INDIA</div>
-
-<div class="search">
-<input id="search" placeholder="सामान खोजें..." oninput="showProducts()">
-<button onclick="showProducts()">Search</button>
+<span>Welcome to DEAL INDIA</span>
+<span>Best Deals | Lowest Prices</span>
 </div>
 
-<button class="cartbtn" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
+<header>
+<div class="head">
+<div class="logo">DEAL INDIA</div>
+<div class="search">
+<input id="search" placeholder="Search products..." oninput="renderProducts()">
+<button onclick="renderProducts()">SEARCH</button>
+</div>
+<button class="cartbtn" onclick="openCart()">🛒 CART (<span id="count">0</span>)</button>
 </div>
 </header>
 
 <nav>
-<a href="#" onclick="filterCategory('All')">Home</a>
-<a href="#" onclick="filterCategory('Fashion')">Fashion</a>
-<a href="#" onclick="filterCategory('Electronics')">Electronics</a>
-<a href="#" onclick="filterCategory('Home')">Home Products</a>
-<a href="#" onclick="filterCategory('Beauty')">Beauty</a>
-<a href="#" onclick="filterCategory('Grocery')">Grocery</a>
+<button onclick="setCategory('All')">All Products</button>
+<button onclick="setCategory('Electronics')">Electronics</button>
+<button onclick="setCategory('Fashion')">Fashion</button>
+<button onclick="setCategory('Home')">Home & Kitchen</button>
+<button onclick="setCategory('Beauty')">Beauty</button>
+<button onclick="setCategory('Accessories')">Accessories</button>
 </nav>
 
-<div class="banner">
-<h1>DEAL INDIA SALE</h1>
-<p>सबसे कम दाम, हर दिन नई डील!</p>
-<h2>बचत ही बचत</h2>
+<main class="container">
+
+<section class="banner">
+<div>
+<h1>MEGA SALE IS LIVE!</h1>
+<p>Shop More. Pay Less. Save More.</p>
+<button onclick="document.getElementById('deals').scrollIntoView({behavior:'smooth'})">SHOP NOW →</button>
 </div>
+<div class="emoji">🛍️</div>
+</section>
 
-<div class="container">
-
-<h2 class="section-title">Shop By Category</h2>
+<h2 class="title">Shop By Category</h2>
 
 <div class="categories">
-<div class="cat" onclick="filterCategory('Fashion')"><span>👕</span>Fashion</div>
-<div class="cat" onclick="filterCategory('Electronics')"><span>📱</span>Electronics</div>
-<div class="cat" onclick="filterCategory('Home')"><span>🏠</span>Home</div>
-<div class="cat" onclick="filterCategory('Beauty')"><span>💄</span>Beauty</div>
-<div class="cat" onclick="filterCategory('Grocery')"><span>🛒</span>Grocery</div>
+<div class="cat" onclick="setCategory('Electronics')"><span>📱</span>Electronics</div>
+<div class="cat" onclick="setCategory('Fashion')"><span>👕</span>Fashion</div>
+<div class="cat" onclick="setCategory('Home')"><span>🏠</span>Home</div>
+<div class="cat" onclick="setCategory('Beauty')"><span>💄</span>Beauty</div>
+<div class="cat" onclick="setCategory('Accessories')"><span>⌚</span>Accessories</div>
+<div class="cat" onclick="setCategory('All')"><span>🛍️</span>All Products</div>
 </div>
 
-<h2 class="section-title">Today's Best Deals</h2>
+<h2 class="title" id="deals">Today's Best Deals</h2>
 
 <div id="products" class="products">
-<p>Products लोड हो रहे हैं...</p>
+<div class="loading">Products लोड हो रहे हैं...</div>
 </div>
 
-<div id="cartBox">
-<h2>आपका Cart</h2>
+<section class="panel" id="cartPanel">
+<h2>🛒 आपका Cart</h2>
 <div id="cartItems"></div>
-<h3 id="total"></h3>
-<button class="action" onclick="checkout()">Checkout करें</button>
-<button class="action" onclick="closeCart()">बंद करें</button>
-</div>
+<h3 style="margin-top:15px">Total: ₹<span id="total">0</span></h3>
+<button class="btn" onclick="showCheckout()">PROCEED TO CHECKOUT</button>
+<button class="btn" style="background:#555" onclick="closePanels()">Continue Shopping</button>
+</section>
 
-<div id="checkout">
-<h2>Customer Details</h2>
+<section class="panel" id="checkoutPanel">
+<h2>📦 Delivery Details</h2>
+<p style="margin:10px 0">Payment Method: Cash on Delivery (COD)</p>
+
 <form id="orderForm">
-<input id="customer" placeholder="आपका नाम" required>
-<input id="mobile" placeholder="मोबाइल नंबर" type="tel" required>
-<textarea id="address" placeholder="पूरा पता" required></textarea>
-<input id="city" placeholder="शहर" required>
-<input id="state" placeholder="राज्य" required>
-<input id="pin" placeholder="PIN Code" required>
-<button class="action" type="submit">ऑर्डर करें</button>
+<input id="customer" placeholder="पूरा नाम" required>
+<input id="mobile" type="tel" maxlength="10" pattern="[0-9]{10}" placeholder="10 Digit Mobile Number" required>
+<textarea id="address" placeholder="पूरा Delivery Address" required></textarea>
+<input id="city" placeholder="City" required>
+<input id="state" placeholder="State" required>
+<input id="pin" maxlength="6" pattern="[0-9]{6}" placeholder="PIN Code" required>
+<button class="btn" type="submit">CONFIRM COD ORDER</button>
 </form>
-</div>
+</section>
 
-</div>
+</main>
 
 <footer>
 <h2>DEAL INDIA</h2>
-<p>सबसे कम दाम, हर दिन नई डील!</p>
-<p>Customer Support | Online Shopping</p>
+<p>सबसे सस्ता सामान, हर दिन नई डील!</p>
+<p>Payment: Cash on Delivery</p>
+<p>WhatsApp Customer Support: +91 6206819452</p>
+<p>© 2026 DEAL INDIA. All Rights Reserved.</p>
 </footer>
 
 <script>
+
 const API="https://script.google.com/macros/s/AKfycbzQf116DzhtCwAtJP4nJXU0KW-_sTtveJdn_RgeRst5B8V1qWf3agK8egZN6yLhXZTL/exec";
+
+const WHATSAPP="916206819452";
 
 let products=[];
 let cart=[];
@@ -136,99 +160,119 @@ const response=await fetch(API);
 const result=await response.json();
 
 if(result.success && Array.isArray(result.products)){
-products=result.products;
-showProducts();
+products=result.products.filter(p=>p.Name);
+renderProducts();
 }else{
-document.getElementById("products").innerHTML="<p>अभी कोई Product उपलब्ध नहीं है।</p>";
+document.getElementById("products").innerHTML=
+"<p>अभी कोई Product उपलब्ध नहीं है।</p>";
 }
-}catch(error){
-document.getElementById("products").innerHTML="<p>Products लोड नहीं हुए। Apps Script कनेक्शन जाँचें।</p>";
+}catch(e){
+document.getElementById("products").innerHTML=
+"<p>Products लोड नहीं हुए। Database connection जाँचें।</p>";
 }
-}
-
-function showProducts(){
-const search=document.getElementById("search").value.toLowerCase();
-
-const filtered=products.filter(p=>{
-const matchName=String(p.Name||"").toLowerCase().includes(search);
-const matchCategory=category==="All" || String(p.Category||"").toLowerCase()===category.toLowerCase();
-return matchName && matchCategory;
-});
-
-document.getElementById("products").innerHTML=filtered.length?
-filtered.map((p,i)=>`
-<div class="card">
-<img src="${escapeHTML(p.Image||"https://placehold.co/300x200?text=DEAL+INDIA")}" alt="Product">
-<h3>${escapeHTML(p.Name)}</h3>
-<div class="price">₹${Number(p.Price)||0}
-<span class="old">₹${Number(p.OldPrice)||0}</span></div>
-<p>स्टॉक: ${Number(p.Stock)||0}</p>
-<button onclick="addCart(${products.indexOf(p)})">Add to Cart</button>
-</div>`).join("")
-:"<p>कोई Product नहीं मिला।</p>";
 }
 
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
+function safe(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
 "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 }
 
-function filterCategory(c){
-category=c;
-showProducts();
+function renderProducts(){
+const search=document.getElementById("search").value.toLowerCase();
+
+const list=products.filter(p=>
+String(p.Name).toLowerCase().includes(search) &&
+(category==="All" || String(p.Category).toLowerCase()===category.toLowerCase())
+);
+
+document.getElementById("products").innerHTML=list.length?
+list.map(p=>{
+const price=Number(p.Price)||0;
+const old=Number(p.OldPrice)||0;
+const discount=old>price?Math.round((old-price)/old*100):0;
+
+return `
+<div class="card">
+<img src="${safe(p.Image||'https://placehold.co/300x200?text=DEAL+INDIA')}" alt="${safe(p.Name)}">
+<h3>${safe(p.Name)}</h3>
+<div class="price">₹${price}
+<span class="old">${old?'₹'+old:''}</span></div>
+<p class="discount">${discount?discount+'% OFF':''}</p>
+<button class="btn" onclick="addCart('${safe(String(p.ProductID))}')">ADD TO CART</button>
+</div>`;
+}).join(""):"<p>कोई सामान नहीं मिला।</p>";
 }
 
-function addCart(i){
-const p=products[i];
+function setCategory(c){
+category=c;
+renderProducts();
+}
+
+function addCart(id){
+const p=products.find(x=>String(x.ProductID)===String(id));
 if(!p)return;
 if(Number(p.Stock)<=0){
-alert("यह Product अभी Stock में नहीं है।");
+alert("यह सामान अभी उपलब्ध नहीं है।");
 return;
 }
 cart.push(p);
-updateCart();
-alert("Product Cart में जुड़ गया!");
+updateCount();
+alert("सामान Cart में जुड़ गया!");
 }
 
-function updateCart(){
+function updateCount(){
 document.getElementById("count").innerText=cart.length;
 }
 
 function openCart(){
-document.getElementById("cartBox").style.display="block";
-document.getElementById("checkout").style.display="none";
+document.getElementById("cartPanel").style.display="block";
+document.getElementById("checkoutPanel").style.display="none";
 
-document.getElementById("cartItems").innerHTML=cart.map((p,i)=>`
-<p>${escapeHTML(p.Name)} - ₹${Number(p.Price)||0}
-<button onclick="removeCart(${i})">हटाएँ</button></p>
-`).join("");
+document.getElementById("cartItems").innerHTML=cart.length?
+cart.map((p,i)=>`
+<div class="item">
+<span>${safe(p.Name)} - ₹${Number(p.Price)}</span>
+<button onclick="removeItem(${i})">Remove</button>
+</div>`).join(""):"आपका Cart खाली है।";
 
-let total=cart.reduce((s,p)=>s+(Number(p.Price)||0),0);
-document.getElementById("total").innerText="Total: ₹"+total;
+document.getElementById("total").innerText=
+cart.reduce((s,p)=>s+(Number(p.Price)||0),0);
+
+document.getElementById("cartPanel").scrollIntoView({behavior:"smooth"});
 }
 
-function removeCart(i){
+function removeItem(i){
 cart.splice(i,1);
-updateCart();
+updateCount();
 openCart();
 }
 
-function closeCart(){
-document.getElementById("cartBox").style.display="none";
+function closePanels(){
+document.getElementById("cartPanel").style.display="none";
+document.getElementById("checkoutPanel").style.display="none";
 }
 
-function checkout(){
-if(!cart.length){alert("पहले Cart में Product जोड़ें");return;}
-document.getElementById("checkout").style.display="block";
+function showCheckout(){
+if(!cart.length){
+alert("पहले सामान Cart में जोड़ें");
+return;
+}
+document.getElementById("checkoutPanel").style.display="block";
+document.getElementById("checkoutPanel").scrollIntoView({behavior:"smooth"});
 }
 
 document.getElementById("orderForm").addEventListener("submit",async function(e){
 e.preventDefault();
 
+if(!cart.length){
+alert("Cart खाली है");
+return;
+}
+
 const btn=this.querySelector("button[type=submit]");
 btn.disabled=true;
-btn.innerText="ऑर्डर भेजा जा रहा है...";
+btn.innerText="ORDER PROCESSING...";
 
 const order={
 Customer:document.getElementById("customer").value,
@@ -242,6 +286,18 @@ Amount:cart.reduce((s,p)=>s+(Number(p.Price)||0),0)
 };
 
 try{
+const message=
+"DEAL INDIA NEW COD ORDER\n"+
+"Customer: "+order.Customer+"\n"+
+"Mobile: "+order.Mobile+"\n"+
+"Address: "+order.Address+"\n"+
+"City: "+order.City+"\n"+
+"State: "+order.State+"\n"+
+"PIN: "+order.PIN+"\n"+
+"Products: "+order.Product+"\n"+
+"Total: Rs."+order.Amount+"\n"+
+"Payment: Cash on Delivery";
+
 await fetch(API,{
 method:"POST",
 mode:"no-cors",
@@ -249,35 +305,25 @@ headers:{"Content-Type":"text/plain;charset=utf-8"},
 body:JSON.stringify(order)
 });
 
-alert("ऑर्डर भेजने का अनुरोध किया गया है। कृपया WhatsApp पर भी संपर्क करें।");
+alert("ऑर्डर अनुरोध भेज दिया गया है। WhatsApp पर खुलने वाले मैसेज को Send करें।");
 
-const message=encodeURIComponent(
-"DEAL INDIA ORDER\n"+
-"Name: "+order.Customer+"\n"+
-"Mobile: "+order.Mobile+"\n"+
-"Address: "+order.Address+"\n"+
-"Products: "+order.Product+"\n"+
-"Amount: ₹"+order.Amount
-);
-
-window.open("https://wa.me/?text="+message,"_blank");
+window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_blank");
 
 cart=[];
-updateCart();
+updateCount();
 this.reset();
-document.getElementById("cartBox").style.display="none";
-document.getElementById("checkout").style.display="none";
+closePanels();
 
 }catch(error){
-alert("ऑर्डर भेजने में समस्या हुई। दोबारा कोशिश करें।");
+alert("ऑर्डर भेजने में समस्या हुई। कृपया WhatsApp से संपर्क करें।");
 }finally{
 btn.disabled=false;
-btn.innerText="ऑर्डर करें";
+btn.innerText="CONFIRM COD ORDER";
 }
 });
 
 loadProducts();
-</script>
 
+</script>
 </body>
 </html>
