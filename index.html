@@ -3,848 +3,342 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>DEAL INDIA - Online Shopping</title>
+<title>DEAL INDIA - Best Deals Online</title>
 
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,sans-serif;
-}
-
-body{
-    background:#f5f5f5;
-    color:#333;
-}
-
-/* TOP BAR */
-
-.topbar{
-    background:#e40046;
-    color:white;
-    padding:9px 5%;
-    font-size:12px;
-    display:flex;
-    justify-content:space-between;
-}
-
-/* HEADER */
-
-.header{
-    background:white;
-    padding:18px 5%;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:20px;
-    box-shadow:0 2px 5px #ddd;
-}
-
-.logo{
-    font-size:30px;
-    font-weight:bold;
-    color:#e40046;
-    white-space:nowrap;
-}
-
-.logo span{
-    color:#333;
-}
-
-.search{
-    display:flex;
-    flex:1;
-    max-width:650px;
-}
-
-.search input{
-    width:100%;
-    padding:13px;
-    border:1px solid #ccc;
-    outline:none;
-    font-size:14px;
-}
-
-.search button{
-    background:#333;
-    color:white;
-    border:none;
-    padding:0 25px;
-    cursor:pointer;
-}
-
-.header-right{
-    display:flex;
-    gap:20px;
-    font-size:14px;
-}
-
-.header-right a{
-    text-decoration:none;
-    color:#333;
-    cursor:pointer;
-}
-
-/* NAVIGATION */
-
-.nav{
-    background:#fff;
-    padding:13px 5%;
-    border-top:1px solid #eee;
-    display:flex;
-    gap:27px;
-    overflow-x:auto;
-    white-space:nowrap;
-}
-
-.nav a{
-    text-decoration:none;
-    color:#333;
-    font-size:13px;
-    cursor:pointer;
-}
-
-.nav a:hover{
-    color:#e40046;
-}
-
-/* MAIN LAYOUT */
-
-.container{
-    max-width:1250px;
-    margin:20px auto;
-    padding:0 15px;
-}
-
-/* BANNER */
-
-.banner{
-    background:linear-gradient(110deg,#e40046,#ff4778);
-    color:white;
-    min-height:270px;
-    padding:45px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    border-radius:4px;
-    overflow:hidden;
-}
-
-.banner h1{
-    font-size:42px;
-    margin-bottom:15px;
-}
-
-.banner p{
-    font-size:19px;
-    margin-bottom:20px;
-}
-
-.banner button{
-    background:white;
-    color:#e40046;
-    border:none;
-    padding:13px 25px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.banner-icon{
-    font-size:110px;
-}
-
-/* CATEGORY */
-
-.section-title{
-    margin:30px 0 18px;
-    font-size:21px;
-    font-weight:bold;
-}
-
-.categories{
-    display:grid;
-    grid-template-columns:repeat(6,1fr);
-    gap:15px;
-}
-
-.category{
-    background:white;
-    text-align:center;
-    padding:20px 8px;
-    border-radius:4px;
-    cursor:pointer;
-    transition:.2s;
-}
-
-.category:hover{
-    transform:translateY(-4px);
-    box-shadow:0 3px 12px #ddd;
-}
-
-.category .icon{
-    font-size:42px;
-    margin-bottom:10px;
-}
-
-.category p{
-    font-size:13px;
-}
-
-/* DEAL STRIP */
-
-.deal-strip{
-    background:#fff0f3;
-    padding:20px;
-    margin-top:30px;
-    border-left:5px solid #e40046;
-}
-
-.deal-strip h2{
-    color:#e40046;
-}
-
-/* PRODUCTS */
-
-.products{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:15px;
-}
-
-.product{
-    background:white;
-    padding:12px;
-    border:1px solid #eee;
-    transition:.2s;
-}
-
-.product:hover{
-    box-shadow:0 4px 15px #ddd;
-}
-
-.product img{
-    width:100%;
-    height:180px;
-    object-fit:contain;
-}
-
-.product h3{
-    font-size:14px;
-    margin:12px 0;
-    height:35px;
-    overflow:hidden;
-}
-
-.price{
-    font-size:20px;
-    font-weight:bold;
-    color:#222;
-}
-
-.old-price{
-    text-decoration:line-through;
-    color:#999;
-    font-size:13px;
-    margin-left:7px;
-}
-
-.discount{
-    color:#008b45;
-    font-size:13px;
-    margin-top:7px;
-}
-
-.product button{
-    background:#e40046;
-    color:white;
-    border:none;
-    width:100%;
-    padding:11px;
-    margin-top:12px;
-    cursor:pointer;
-    font-weight:bold;
-}
-
-.product button:hover{
-    background:#bd003a;
-}
-
-/* CART */
-
-.cart-box{
-    background:white;
-    padding:15px;
-    margin-top:25px;
-    border:1px solid #ddd;
-}
-
-.cart-box h2{
-    color:#e40046;
-    margin-bottom:12px;
-}
-
-.cart-item{
-    padding:8px 0;
-    border-bottom:1px solid #eee;
-    display:flex;
-    justify-content:space-between;
-    gap:10px;
-    font-size:14px;
-}
-
-.remove{
-    color:#e40046;
-    border:none;
-    background:none;
-    cursor:pointer;
-}
-
-.checkout{
-    background:#e40046;
-    color:white;
-    border:0;
-    padding:12px 25px;
-    margin-top:15px;
-    cursor:pointer;
-}
-
-/* FOOTER */
-
-footer{
-    background:#222;
-    color:white;
-    margin-top:40px;
-    padding:35px 5%;
-}
-
-.footer-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
-
-footer h3{
-    margin-bottom:15px;
-    color:#ff4778;
-}
-
-footer p{
-    font-size:13px;
-    margin:9px 0;
-}
-
-footer a{
-    color:white;
-    text-decoration:none;
-}
-
-/* MOBILE */
-
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f5f5;color:#333}
+.topbar{background:#e40046;color:white;padding:9px 5%;display:flex;justify-content:space-between;font-size:12px}
+.header{background:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:28px;font-weight:bold;color:#e40046;white-space:nowrap}
+.logo span{color:#333}
+.search{display:flex;flex:1;max-width:650px}
+.search input{width:100%;padding:13px;border:1px solid #ccc;outline:none}
+.search button{background:#333;color:white;border:0;padding:0 22px;cursor:pointer}
+.header-right{display:flex;gap:18px;font-size:14px}
+.header-right a{text-decoration:none;color:#333}
+.nav{background:white;padding:14px 5%;display:flex;gap:25px;overflow-x:auto;white-space:nowrap;border-top:1px solid #eee}
+.nav a{font-size:13px;text-decoration:none;color:#333;cursor:pointer}
+.nav a:hover{color:#e40046}
+.container{max-width:1250px;margin:20px auto;padding:0 15px}
+.banner{background:linear-gradient(110deg,#e40046,#ff4778);color:white;min-height:260px;padding:40px;display:flex;align-items:center;justify-content:space-between;border-radius:4px}
+.banner h1{font-size:40px;margin-bottom:15px}
+.banner p{font-size:18px;margin-bottom:20px}
+.banner button{background:white;color:#e40046;padding:13px 25px;border:0;font-weight:bold;cursor:pointer}
+.banner-icon{font-size:100px}
+.section-title{font-size:21px;margin:30px 0 18px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.category{background:white;text-align:center;padding:20px 5px;cursor:pointer;border-radius:4px}
+.category:hover{box-shadow:0 3px 12px #ddd}
+.category .icon{font-size:38px;margin-bottom:10px}
+.category p{font-size:13px}
+.deal-strip{background:#fff0f3;padding:20px;margin-top:25px;border-left:5px solid #e40046}
+.deal-strip h2{color:#e40046}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.product{background:white;padding:12px;border:1px solid #eee}
+.product img{width:100%;height:180px;object-fit:contain}
+.product h3{font-size:14px;margin:12px 0;height:35px}
+.price{font-size:20px;font-weight:bold}
+.old-price{text-decoration:line-through;color:#999;font-size:13px;margin-left:7px}
+.discount{color:green;font-size:13px;margin-top:7px}
+.product button{background:#e40046;color:white;border:0;width:100%;padding:11px;margin-top:12px;cursor:pointer}
+.cart-box,.checkout-box{background:white;padding:20px;margin-top:25px;border:1px solid #ddd}
+.cart-box h2,.checkout-box h2{color:#e40046;margin-bottom:15px}
+.cart-item{padding:10px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.remove{color:#e40046;border:0;background:none;cursor:pointer}
+.checkout{background:#e40046;color:white;border:0;padding:13px 25px;margin-top:15px;cursor:pointer;font-weight:bold}
+.checkout-box{display:none}
+.form-input{width:100%;padding:13px;margin:9px 0;border:1px solid #ccc;border-radius:3px;font-size:14px}
+.form-label{font-size:13px;font-weight:bold}
+footer{background:#222;color:white;margin-top:40px;padding:35px 5%}
+.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+footer h3{margin-bottom:15px;color:#ff4778}
+footer p{font-size:13px;margin:9px 0}
+footer a{color:white;text-decoration:none}
 @media(max-width:768px){
-
-    .topbar{
-        font-size:10px;
-    }
-
-    .header{
-        flex-wrap:wrap;
-        padding:15px;
-        gap:12px;
-    }
-
-    .logo{
-        font-size:25px;
-    }
-
-    .search{
-        order:3;
-        width:100%;
-        max-width:100%;
-        flex-basis:100%;
-    }
-
-    .header-right{
-        margin-left:auto;
-        gap:12px;
-        font-size:12px;
-    }
-
-    .nav{
-        gap:20px;
-    }
-
-    .banner{
-        min-height:200px;
-        padding:25px;
-    }
-
-    .banner h1{
-        font-size:27px;
-    }
-
-    .banner p{
-        font-size:14px;
-    }
-
-    .banner-icon{
-        font-size:65px;
-    }
-
-    .categories{
-        grid-template-columns:repeat(3,1fr);
-        gap:8px;
-    }
-
-    .category{
-        padding:15px 5px;
-    }
-
-    .category .icon{
-        font-size:32px;
-    }
-
-    .products{
-        grid-template-columns:repeat(2,1fr);
-        gap:10px;
-    }
-
-    .product img{
-        height:135px;
-    }
-
-    .product h3{
-        font-size:12px;
-    }
-
-    .price{
-        font-size:17px;
-    }
-
-    .footer-grid{
-        grid-template-columns:1fr;
-    }
+.topbar{font-size:10px}
+.header{flex-wrap:wrap;padding:14px}
+.logo{font-size:24px}
+.search{order:3;flex-basis:100%;max-width:100%}
+.header-right{margin-left:auto;font-size:12px;gap:12px}
+.nav{gap:20px}
+.banner{min-height:190px;padding:22px}
+.banner h1{font-size:26px}
+.banner p{font-size:13px}
+.banner-icon{font-size:55px}
+.categories{grid-template-columns:repeat(3,1fr);gap:8px}
+.category{padding:15px 4px}
+.category .icon{font-size:30px}
+.products{grid-template-columns:repeat(2,1fr);gap:10px}
+.product img{height:135px}
+.product h3{font-size:12px}
+.price{font-size:17px}
+.footer-grid{grid-template-columns:1fr}
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- TOP BAR -->
-
 <div class="topbar">
-    <span>Welcome to DEAL INDIA</span>
-    <span>Best Deals | Lowest Prices | Great Savings</span>
+<span>Welcome to DEAL INDIA</span>
+<span>Best Deals | Lowest Prices | Great Savings</span>
 </div>
 
-<!-- HEADER -->
-
 <header class="header">
+<div class="logo">DEAL<span> INDIA</span></div>
 
-    <div class="logo">
-        DEAL<span> INDIA</span>
-    </div>
+<div class="search">
+<input id="searchInput" type="text" placeholder="Search products and brands..." oninput="searchProducts()">
+<button onclick="searchProducts()">SEARCH</button>
+</div>
 
-    <div class="search">
-        <input type="text" id="searchInput"
-        placeholder="Search products and brands..."
-        oninput="searchProducts()">
-
-        <button onclick="searchProducts()">SEARCH</button>
-    </div>
-
-    <div class="header-right">
-        <a href="#cart">🛒 Cart (<span id="cartCount">0</span>)</a>
-        <a href="#footer">Help</a>
-    </div>
-
+<div class="header-right">
+<a href="#cart">🛒 Cart (<span id="cartCount">0</span>)</a>
+<a href="#footer">Help</a>
+</div>
 </header>
 
-<!-- NAVIGATION -->
-
 <nav class="nav">
-    <a onclick="filterCategory('All')">All Products</a>
-    <a onclick="filterCategory('Electronics')">Electronics</a>
-    <a onclick="filterCategory('Fashion')">Fashion</a>
-    <a onclick="filterCategory('Home')">Home & Kitchen</a>
-    <a onclick="filterCategory('Beauty')">Beauty</a>
-    <a onclick="filterCategory('Accessories')">Accessories</a>
-    <a href="#deals">Today's Deals</a>
+<a onclick="filterCategory('All')">All Products</a>
+<a onclick="filterCategory('Electronics')">Electronics</a>
+<a onclick="filterCategory('Fashion')">Fashion</a>
+<a onclick="filterCategory('Home')">Home & Kitchen</a>
+<a onclick="filterCategory('Beauty')">Beauty</a>
+<a onclick="filterCategory('Accessories')">Accessories</a>
+<a href="#deals">Today's Deals</a>
 </nav>
 
 <main class="container">
 
-<!-- BANNER -->
-
 <section class="banner">
-
-    <div>
-        <h1>MEGA SALE IS LIVE!</h1>
-
-        <p>Shop More. Pay Less. Save More.</p>
-
-        <button onclick="document.getElementById('deals').scrollIntoView()">
-            SHOP NOW →
-        </button>
-    </div>
-
-    <div class="banner-icon">🛍️</div>
-
+<div>
+<h1>MEGA SALE IS LIVE!</h1>
+<p>Shop More. Pay Less. Save More.</p>
+<button onclick="document.getElementById('deals').scrollIntoView({behavior:'smooth'})">SHOP NOW →</button>
+</div>
+<div class="banner-icon">🛍️</div>
 </section>
-
-<!-- CATEGORIES -->
 
 <h2 class="section-title">Shop By Category</h2>
 
 <section class="categories">
-
-    <div class="category" onclick="filterCategory('Electronics')">
-        <div class="icon">📱</div>
-        <p>Electronics</p>
-    </div>
-
-    <div class="category" onclick="filterCategory('Fashion')">
-        <div class="icon">👕</div>
-        <p>Fashion</p>
-    </div>
-
-    <div class="category" onclick="filterCategory('Home')">
-        <div class="icon">🏠</div>
-        <p>Home & Kitchen</p>
-    </div>
-
-    <div class="category" onclick="filterCategory('Beauty')">
-        <div class="icon">💄</div>
-        <p>Beauty</p>
-    </div>
-
-    <div class="category" onclick="filterCategory('Accessories')">
-        <div class="icon">⌚</div>
-        <p>Accessories</p>
-    </div>
-
-    <div class="category" onclick="filterCategory('All')">
-        <div class="icon">🛍️</div>
-        <p>All Products</p>
-    </div>
-
+<div class="category" onclick="filterCategory('Electronics')"><div class="icon">📱</div><p>Electronics</p></div>
+<div class="category" onclick="filterCategory('Fashion')"><div class="icon">👕</div><p>Fashion</p></div>
+<div class="category" onclick="filterCategory('Home')"><div class="icon">🏠</div><p>Home & Kitchen</p></div>
+<div class="category" onclick="filterCategory('Beauty')"><div class="icon">💄</div><p>Beauty</p></div>
+<div class="category" onclick="filterCategory('Accessories')"><div class="icon">⌚</div><p>Accessories</p></div>
+<div class="category" onclick="filterCategory('All')"><div class="icon">🛍️</div><p>All Products</p></div>
 </section>
-
-<!-- DEAL STRIP -->
 
 <section class="deal-strip" id="deals">
-    <h2>🔥 TODAY'S BEST DEALS</h2>
-    <p>Discover amazing products at affordable prices!</p>
+<h2>🔥 TODAY'S BEST DEALS</h2>
+<p>Discover amazing products at affordable prices!</p>
 </section>
 
-<!-- PRODUCT SECTION -->
-
 <h2 class="section-title">Popular Products</h2>
-
 <section class="products" id="productList"></section>
 
-<!-- CART -->
-
 <section class="cart-box" id="cart">
+<h2>🛒 Your Shopping Cart</h2>
+<div id="cartItems">Your cart is empty.</div>
+<h3 style="margin-top:15px">Total: ₹<span id="total">0</span></h3>
+<button class="checkout" onclick="checkout()">PROCEED TO ORDER</button>
+</section>
 
-    <h2>🛒 Your Shopping Cart</h2>
+<section class="checkout-box" id="checkoutForm">
+<h2>📦 Customer Checkout</h2>
+<p style="font-size:13px;color:#666;margin-bottom:15px">Enter your delivery details to place your order.</p>
 
-    <div id="cartItems">
-        Your cart is empty.
-    </div>
+<form id="orderForm">
 
-    <h3 style="margin-top:15px">
-        Total: ₹<span id="total">0</span>
-    </h3>
+<label class="form-label">Customer Name</label>
+<input class="form-input" required id="customerName" placeholder="Enter your full name">
 
-    <button class="checkout" onclick="checkout()">
-        PROCEED TO ORDER
-    </button>
+<label class="form-label">Mobile Number</label>
+<input class="form-input" required id="customerPhone" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number">
 
+<label class="form-label">Full Delivery Address</label>
+<textarea class="form-input" required id="customerAddress" rows="3" placeholder="House number, street, area"></textarea>
+
+<label class="form-label">City</label>
+<input class="form-input" required id="customerCity" placeholder="Enter city">
+
+<label class="form-label">State</label>
+<input class="form-input" required id="customerState" placeholder="Enter state">
+
+<label class="form-label">PIN Code</label>
+<input class="form-input" required id="customerPin" type="text" pattern="[0-9]{6}" maxlength="6" placeholder="6 digit PIN code">
+
+<button type="submit" class="checkout" style="width:100%">CONFIRM ORDER ON WHATSAPP</button>
+
+</form>
 </section>
 
 </main>
 
-<!-- FOOTER -->
-
 <footer id="footer">
-
-    <div class="footer-grid">
-
-        <div>
-            <h3>DEAL INDIA</h3>
-            <p>India's destination for affordable shopping.</p>
-            <p>Shop Smart. Save More.</p>
-        </div>
-
-        <div>
-            <h3>Customer Support</h3>
-            <p>Contact Us</p>
-            <p>Shipping Policy</p>
-            <p>Return Policy</p>
-            <p>Privacy Policy</p>
-        </div>
-
-        <div>
-            <h3>Quick Links</h3>
-            <p><a href="#">Home</a></p>
-            <p><a href="#deals">Best Deals</a></p>
-            <p><a href="#cart">My Cart</a></p>
-        </div>
-
-    </div>
-
-    <hr style="margin:25px 0;border-color:#555">
-
-    <center>
-        © 2026 DEAL INDIA. All Rights Reserved.
-    </center>
-
+<div class="footer-grid">
+<div>
+<h3>DEAL INDIA</h3>
+<p>India's destination for affordable shopping.</p>
+<p>Shop Smart. Save More.</p>
+</div>
+<div>
+<h3>Customer Support</h3>
+<p>Contact Us</p>
+<p>Shipping Policy</p>
+<p>Return Policy</p>
+<p>Privacy Policy</p>
+</div>
+<div>
+<h3>Quick Links</h3>
+<p><a href="#">Home</a></p>
+<p><a href="#deals">Best Deals</a></p>
+<p><a href="#cart">My Cart</a></p>
+</div>
+</div>
+<hr style="margin:25px 0;border-color:#555">
+<center>© 2026 DEAL INDIA. All Rights Reserved.</center>
 </footer>
 
 <script>
 
-/* PRODUCT DATA */
-
 const products = [
-
-{
-name:"Wireless Bluetooth Earbuds",
-price:499,
-old:999,
-category:"Electronics",
-image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400"
-},
-
-{
-name:"Smart Watch",
-price:799,
-old:1499,
-category:"Electronics",
-image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
-},
-
-{
-name:"Men's Casual T-Shirt",
-price:299,
-old:599,
-category:"Fashion",
-image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"
-},
-
-{
-name:"Women's Handbag",
-price:599,
-old:1199,
-category:"Fashion",
-image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400"
-},
-
-{
-name:"Kitchen Storage Set",
-price:349,
-old:699,
-category:"Home",
-image:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400"
-},
-
-{
-name:"Beauty Care Product",
-price:199,
-old:399,
-category:"Beauty",
-image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400"
-},
-
-{
-name:"Stylish Sunglasses",
-price:249,
-old:499,
-category:"Accessories",
-image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400"
-},
-
-{
-name:"Bluetooth Headphones",
-price:699,
-old:1299,
-category:"Electronics",
-image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"
-}
-
+{name:"Wireless Bluetooth Earbuds",price:499,old:999,category:"Electronics",image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400"},
+{name:"Smart Watch",price:799,old:1499,category:"Electronics",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"},
+{name:"Men's Casual T-Shirt",price:299,old:599,category:"Fashion",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"},
+{name:"Women's Handbag",price:599,old:1199,category:"Fashion",image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400"},
+{name:"Kitchen Storage Set",price:349,old:699,category:"Home",image:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400"},
+{name:"Beauty Care Product",price:199,old:399,category:"Beauty",image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400"},
+{name:"Stylish Sunglasses",price:249,old:499,category:"Accessories",image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400"},
+{name:"Bluetooth Headphones",price:699,old:1299,category:"Electronics",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"}
 ];
 
-let cart = JSON.parse(localStorage.getItem("dealIndiaCart")) || [];
-
-/* DISPLAY PRODUCTS */
+let cart=JSON.parse(localStorage.getItem("dealIndiaCart"))||[];
 
 function displayProducts(list){
-
-const box = document.getElementById("productList");
-
-box.innerHTML = "";
+const box=document.getElementById("productList");
+box.innerHTML="";
 
 if(list.length===0){
-    box.innerHTML="<p>No products found.</p>";
-    return;
-}
-
-list.forEach((p)=>{
-
-const discount = Math.round((p.old-p.price)/p.old*100);
-
-box.innerHTML += `
-
-<div class="product">
-
-<img src="${p.image}" alt="${p.name}">
-
-<h3>${p.name}</h3>
-
-<span class="price">₹${p.price}</span>
-
-<span class="old-price">₹${p.old}</span>
-
-<p class="discount">${discount}% OFF</p>
-
-<button onclick="addToCart('${p.name}')">
-ADD TO CART
-</button>
-
-</div>
-
-`;
-
-});
-
-}
-
-/* SEARCH */
-
-function searchProducts(){
-
-const value = document.getElementById("searchInput")
-.value.toLowerCase();
-
-const result = products.filter(p =>
-p.name.toLowerCase().includes(value)
-);
-
-displayProducts(result);
-
-}
-
-/* CATEGORY FILTER */
-
-function filterCategory(category){
-
-if(category==="All"){
-displayProducts(products);
+box.innerHTML="<p>No products found.</p>";
 return;
 }
 
-displayProducts(
-products.filter(p=>p.category===category)
-);
-
+list.forEach(p=>{
+let discount=Math.round((p.old-p.price)/p.old*100);
+box.innerHTML+=`
+<div class="product">
+<img src="${p.image}" alt="${p.name}">
+<h3>${p.name}</h3>
+<span class="price">₹${p.price}</span>
+<span class="old-price">₹${p.old}</span>
+<p class="discount">${discount}% OFF</p>
+<button onclick="addToCart('${p.name}')">ADD TO CART</button>
+</div>`;
+});
 }
 
-/* ADD TO CART */
+function searchProducts(){
+let value=document.getElementById("searchInput").value.toLowerCase();
+displayProducts(products.filter(p=>p.name.toLowerCase().includes(value)));
+}
+
+function filterCategory(category){
+if(category==="All"){displayProducts(products);return;}
+displayProducts(products.filter(p=>p.category===category));
+}
 
 function addToCart(name){
-
-const product = products.find(p=>p.name===name);
-
-cart.push(product);
-
-saveCart();
-
-alert("Product added to cart!");
-
+let product=products.find(p=>p.name===name);
+if(product){cart.push(product);saveCart();alert("Product added to cart!");}
 }
-
-/* SAVE CART */
 
 function saveCart(){
-
 localStorage.setItem("dealIndiaCart",JSON.stringify(cart));
-
 updateCart();
-
 }
 
-/* UPDATE CART */
-
 function updateCart(){
-
-const box=document.getElementById("cartItems");
-
+let box=document.getElementById("cartItems");
 let total=0;
-
 document.getElementById("cartCount").innerText=cart.length;
 
 if(cart.length===0){
 box.innerHTML="Your cart is empty.";
 }else{
-
 box.innerHTML="";
-
 cart.forEach((item,index)=>{
-
 total+=item.price;
-
 box.innerHTML+=`
-
 <div class="cart-item">
-
 <span>${item.name} - ₹${item.price}</span>
-
-<button class="remove" onclick="removeItem(${index})">
-Remove
-</button>
-
-</div>
-
-`;
-
+<button class="remove" onclick="removeItem(${index})">Remove</button>
+</div>`;
 });
-
 }
-
 document.getElementById("total").innerText=total;
-
 }
-
-/* REMOVE ITEM */
 
 function removeItem(index){
-
 cart.splice(index,1);
-
 saveCart();
-
 }
 
-/* CHECKOUT */
-
 function checkout(){
+if(cart.length===0){
+alert("Your cart is empty!");
+return;
+}
+let form=document.getElementById("checkoutForm");
+form.style.display="block";
+form.scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+e.preventDefault();
 
 if(cart.length===0){
 alert("Your cart is empty!");
 return;
 }
 
-alert("Shopping cart is ready. Online ordering will be activated after backend setup.");
+const name=document.getElementById("customerName").value.trim();
+const phone=document.getElementById("customerPhone").value.trim();
+const address=document.getElementById("customerAddress").value.trim();
+const city=document.getElementById("customerCity").value.trim();
+const state=document.getElementById("customerState").value.trim();
+const pin=document.getElementById("customerPin").value.trim();
 
-}
+let total=cart.reduce((sum,item)=>sum+item.price,0);
 
-/* START */
+let message="DEAL INDIA - NEW ORDER\n\n";
+message+="Customer: "+name+"\n";
+message+="Mobile: "+phone+"\n";
+message+="Address: "+address+"\n";
+message+="City: "+city+"\n";
+message+="State: "+state+"\n";
+message+="PIN: "+pin+"\n\n";
+message+="PRODUCTS:\n";
+
+cart.forEach(item=>{
+message+=item.name+" - Rs."+item.price+"\n";
+});
+
+message+="\nTotal: Rs."+total+"\n";
+message+="\nPlease confirm product availability and delivery.";
+
+const whatsappNumber="916206819452";
+
+window.open(
+"https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),
+"_blank"
+);
+
+});
 
 displayProducts(products);
-
 updateCart();
 
 </script>
