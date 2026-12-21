@@ -7,76 +7,64 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f5f5f5;color:#333}
-.top{background:#c9003b;color:white;padding:8px 4%;font-size:12px;display:flex;justify-content:space-between}
-header{background:#e40046;padding:15px 4%;color:white;position:sticky;top:0;z-index:10}
+.top{background:#c9003b;color:#fff;padding:8px 4%;font-size:12px;display:flex;justify-content:space-between}
+header{background:#e40046;padding:15px 4%;color:#fff;position:sticky;top:0;z-index:10}
 .head{display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap}
 .logo{font-size:27px;font-weight:bold;white-space:nowrap}
 .search{display:flex;flex:1;max-width:650px}
 .search input{width:100%;padding:13px;border:0;outline:none}
-.search button{padding:13px 20px;background:#333;color:white;border:0}
-.cartbtn{padding:12px;background:white;color:#e40046;border:0;font-weight:bold}
-nav{background:white;padding:14px 4%;display:flex;gap:25px;overflow:auto;white-space:nowrap}
+.search button{padding:13px 20px;background:#333;color:#fff;border:0}
+.cartbtn{padding:12px;background:#fff;color:#e40046;border:0;font-weight:bold}
+nav{background:#fff;padding:14px 4%;display:flex;gap:25px;overflow:auto;white-space:nowrap}
 nav button{border:0;background:none;font-weight:bold;cursor:pointer}
 .container{max-width:1250px;margin:auto;padding:15px}
-.banner{background:linear-gradient(110deg,#e40046,#ff7848);color:white;padding:45px 25px;border-radius:5px;display:flex;justify-content:space-between;align-items:center}
+.banner{background:linear-gradient(110deg,#e40046,#ff7848);color:#fff;padding:45px 25px;border-radius:5px;display:flex;justify-content:space-between;align-items:center}
 .banner h1{font-size:38px;margin-bottom:12px}
 .banner p{font-size:18px;margin-bottom:15px}
 .banner button{padding:12px 25px;border:0;color:#e40046;font-weight:bold;cursor:pointer}
 .banner .emoji{font-size:85px}
 .title{font-size:22px;margin:25px 0 15px}
 .categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.cat{background:white;text-align:center;padding:20px 5px;cursor:pointer;border-radius:5px}
+.cat{background:#fff;text-align:center;padding:20px 5px;cursor:pointer;border-radius:5px}
 .cat span{display:block;font-size:35px;margin-bottom:8px}
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.card{background:white;padding:12px;border:1px solid #eee;border-radius:4px;min-width:0}
-.card img{width:100%;height:175px;object-fit:contain;cursor:zoom-in;background:#fff;display:block}
-.card h3{font-size:14px;margin:10px 0;height:34px}
+.card{background:#fff;padding:12px;border:1px solid #eee;border-radius:4px;min-width:0}
+.card img{width:100%;height:175px;object-fit:contain;cursor:zoom-in;background:#fff}
+.card h3{font-size:14px;margin:10px 0;min-height:34px}
 .price{font-size:20px;font-weight:bold;color:#222}
 .old{text-decoration:line-through;color:#999;font-size:13px;margin-left:5px}
 .discount{color:green;font-size:13px;margin-top:6px}
-.btn{background:#e40046;color:white;border:0;padding:11px;width:100%;margin-top:10px;cursor:pointer}
-.panel{background:white;padding:20px;margin-top:20px;border-radius:5px;display:none}
+.btn{background:#e40046;color:#fff;border:0;padding:11px;width:100%;margin-top:10px;cursor:pointer}
+.details-btn{background:#333;color:#fff;border:0;padding:10px;width:100%;margin-top:8px;cursor:pointer}
+.panel{background:#fff;padding:20px;margin-top:20px;border-radius:5px;display:none}
 .item{padding:12px 0;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;gap:10px}
 input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:3px}
-footer{background:#222;color:white;padding:35px 5%;margin-top:35px}
+footer{background:#222;color:#fff;padding:35px 5%;margin-top:35px}
 footer h2{color:#ff4778;margin-bottom:10px}
 footer p{margin-top:8px;font-size:13px}
 .loading{text-align:center;padding:30px}
-
-/* Full-screen product image viewer */
-.image-viewer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:9999;align-items:center;justify-content:center;touch-action:pan-y}
-.image-viewer.open{display:flex}
-.viewer-image-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.viewer-image{max-width:92vw;max-height:84vh;object-fit:contain;transform:scale(1);transition:transform .15s ease;touch-action:pan-y;user-select:none;-webkit-user-drag:none}
-.viewer-close,.viewer-prev,.viewer-next,.viewer-zoom{position:absolute;border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:50%;width:44px;height:44px;font-size:25px;cursor:pointer;z-index:2}
-.viewer-close{top:15px;right:15px}
-.viewer-prev{left:12px;top:50%;transform:translateY(-50%)}
-.viewer-next{right:12px;top:50%;transform:translateY(-50%)}
-.viewer-zoom{bottom:22px;right:18px;font-size:20px}
-.viewer-counter{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px;background:rgba(0,0,0,.45);padding:7px 12px;border-radius:20px}
-.viewer-help{position:absolute;top:20px;left:15px;color:#fff;font-size:12px;opacity:.8}
-.details-btn{background:#333;color:#fff;border:0;padding:10px;width:100%;margin-top:8px;cursor:pointer}
-.details-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:10000;align-items:center;justify-content:center;padding:16px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1000;align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.viewer-box{position:relative;width:min(100%,900px);height:min(90vh,800px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#viewerImage{max-width:100%;max-height:100%;object-fit:contain;transform:scale(1);transition:transform .12s;touch-action:pan-y;user-select:none}
+.close-viewer{position:absolute;right:8px;top:8px;background:#fff;color:#111;border:0;border-radius:50%;width:42px;height:42px;font-size:27px;z-index:4}
+.viewer-arrow{position:absolute;top:50%;transform:translateY(-50%);border:0;border-radius:50%;background:#ffffffcc;color:#111;width:42px;height:42px;font-size:24px;z-index:3}
+.viewer-prev{left:5px}.viewer-next{right:5px}
+.viewer-tools{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:4}
+.viewer-tools button{border:0;border-radius:22px;padding:10px 15px;background:#fff;color:#111;font-size:18px}
+.viewer-counter{position:absolute;bottom:18px;right:12px;color:#fff;font-size:13px}
+.details-modal{display:none;position:fixed;inset:0;background:#0009;z-index:1100;align-items:center;justify-content:center;padding:16px}
 .details-modal.open{display:flex}
 .details-box{background:#fff;width:100%;max-width:560px;max-height:85vh;overflow:auto;border-radius:9px;padding:18px}
 .details-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.details-close{border:0;background:#e40046;color:white;border-radius:50%;width:36px;height:36px;font-size:22px}
+.details-close{border:0;background:#e40046;color:#fff;border-radius:50%;width:36px;height:36px;font-size:22px}
 .detail-row{padding:11px 0;border-bottom:1px solid #eee;line-height:1.5;overflow-wrap:anywhere}
 .detail-row b{display:block;color:#e40046;margin-bottom:3px}
-.viewer-zoom-controls{position:absolute;bottom:20px;right:15px;display:flex;gap:8px;z-index:3}
-.viewer-zoom-controls button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:22px;padding:10px 15px;font-size:18px}
 @media(max-width:750px){
 .products{grid-template-columns:repeat(2,minmax(0,1fr))}
 .categories{grid-template-columns:repeat(3,1fr)}
-.banner{padding:25px 15px}
-.banner h1{font-size:25px}
-.banner p{font-size:14px}
-.banner .emoji{font-size:45px}
-.card img{height:130px}
-.logo{font-size:23px}
-.head{gap:10px}
-.search{order:3;flex-basis:100%;max-width:none}
-.cartbtn{margin-left:auto}
+.banner{padding:25px 15px}.banner h1{font-size:25px}.banner p{font-size:14px}
+.banner .emoji{font-size:45px}.card img{height:130px}.logo{font-size:23px}
 }
 </style>
 </head>
@@ -88,15 +76,13 @@ footer p{margin-top:8px;font-size:13px}
 <button class="cartbtn" onclick="openCart()">🛒 CART (<span id="count">0</span>)</button>
 </div></header>
 <nav>
-<button onclick="setCategory('All')">All Products</button>
-<button onclick="setCategory('Electronics')">Electronics</button>
-<button onclick="setCategory('Fashion')">Fashion</button>
-<button onclick="setCategory('Home')">Home & Kitchen</button>
-<button onclick="setCategory('Beauty')">Beauty</button>
-<button onclick="setCategory('Accessories')">Accessories</button>
+<button onclick="setCategory('All')">All Products</button><button onclick="setCategory('Electronics')">Electronics</button>
+<button onclick="setCategory('Fashion')">Fashion</button><button onclick="setCategory('Home')">Home & Kitchen</button>
+<button onclick="setCategory('Beauty')">Beauty</button><button onclick="setCategory('Accessories')">Accessories</button>
 </nav>
 <main class="container">
-<section class="banner"><div><h1>MEGA SALE IS LIVE!</h1><p>Shop More. Pay Less. Save More.</p><button onclick="document.getElementById('deals').scrollIntoView({behavior:'smooth'})">SHOP NOW →</button></div><div class="emoji">🛍️</div></section>
+<section class="banner"><div><h1>MEGA SALE IS LIVE!</h1><p>Shop More. Pay Less. Save More.</p>
+<button onclick="document.getElementById('deals').scrollIntoView({behavior:'smooth'})">SHOP NOW →</button></div><div class="emoji">🛍️</div></section>
 <h2 class="title">Shop By Category</h2>
 <div class="categories">
 <div class="cat" onclick="setCategory('Electronics')"><span>📱</span>Electronics</div>
@@ -108,15 +94,11 @@ footer p{margin-top:8px;font-size:13px}
 </div>
 <h2 class="title" id="deals">Today's Best Deals</h2>
 <div id="products" class="products"><div class="loading">Products लोड हो रहे हैं...</div></div>
-
-<section class="panel" id="cartPanel">
-<h2>🛒 आपका Cart</h2><div id="cartItems"></div>
+<section class="panel" id="cartPanel"><h2>🛒 आपका Cart</h2><div id="cartItems"></div>
 <h3 style="margin-top:15px">Total: ₹<span id="total">0</span></h3>
 <button class="btn" onclick="showCheckout()">PROCEED TO CHECKOUT</button>
-<button class="btn" style="background:#555" onclick="closePanels()">Continue Shopping</button>
-</section>
-<section class="panel" id="checkoutPanel">
-<h2>📦 Delivery Details</h2><p style="margin:10px 0">Payment Method: Cash on Delivery (COD)</p>
+<button class="btn" style="background:#555" onclick="closePanels()">Continue Shopping</button></section>
+<section class="panel" id="checkoutPanel"><h2>📦 Delivery Details</h2><p style="margin:10px 0">Payment Method: Cash on Delivery (COD)</p>
 <form id="orderForm">
 <input id="customer" placeholder="पूरा नाम" required>
 <input id="mobile" type="tel" maxlength="10" pattern="[0-9]{10}" placeholder="10 Digit Mobile Number" required>
@@ -124,244 +106,152 @@ footer p{margin-top:8px;font-size:13px}
 <input id="city" placeholder="City" required><input id="state" placeholder="State" required>
 <input id="pin" maxlength="6" pattern="[0-9]{6}" placeholder="PIN Code" required>
 <button class="btn" type="submit">CONFIRM COD ORDER</button>
-</form>
-</section>
+</form></section>
 </main>
-<footer><h2>DEAL INDIA</h2><p>सबसे सस्ता सामान, हर दिन नई डील!</p><p>Payment: Cash on Delivery</p><p>WhatsApp Customer Support: +91 6206819452</p><p>© 2026 DEAL INDIA. All Rights Reserved.</p></footer>
+<footer><h2>DEAL INDIA</h2><p>सबसे सस्ता सामान, हर दिन नई डील!</p><p>Payment: Cash on Delivery</p>
+<p>WhatsApp Customer Support: +91 6206819452</p><p>© 2026 DEAL INDIA. All Rights Reserved.</p></footer>
 
-<!-- Image popup / slider -->
-<div class="image-viewer" id="imageViewer" role="dialog" aria-modal="true" aria-label="Product image viewer">
-<div class="viewer-help">दो उँगलियों से ज़ूम करें • फोटो बदलने के लिए स्वाइप करें</div>
-<button class="viewer-close" onclick="closeImageViewer()" aria-label="Close">×</button>
-<button class="viewer-prev" onclick="changeViewerImage(-1)" aria-label="Previous image">‹</button>
-<div class="viewer-image-wrap" id="viewerWrap"><img class="viewer-image" id="viewerImage" alt="Product image"></div>
-<button class="viewer-next" onclick="changeViewerImage(1)" aria-label="Next image">›</button>
-<div class="viewer-zoom-controls">
-<button onclick="changeZoom(-0.5)" aria-label="Zoom out">－</button>
-<button onclick="changeZoom(0.5)" aria-label="Zoom in">＋</button>
-<button onclick="resetZoom()" aria-label="Reset zoom">↺</button>
-</div>
+<div class="modal" id="imageViewer" aria-modal="true" role="dialog">
+<div class="viewer-box">
+<button class="close-viewer" onclick="closeImageViewer()">×</button>
+<button class="viewer-arrow viewer-prev" onclick="changeViewerImage(-1)">‹</button>
+<img id="viewerImage" alt="Product image">
+<button class="viewer-arrow viewer-next" onclick="changeViewerImage(1)">›</button>
+<div class="viewer-tools"><button onclick="changeZoom(-0.5)">－</button><button onclick="changeZoom(0.5)">＋</button><button onclick="resetZoom()">↺</button></div>
 <div class="viewer-counter" id="viewerCounter"></div>
-</div>
-
-<!-- Product specification details -->
+</div></div>
 <div class="details-modal" id="detailsModal" role="dialog" aria-modal="true">
-  <div class="details-box">
-    <div class="details-head"><h2 id="detailsTitle">Product Details</h2><button class="details-close" onclick="closeDetails()">×</button></div>
-    <div id="detailsContent"></div>
-  </div>
+<div class="details-box"><div class="details-head"><h2 id="detailsTitle">Product Details</h2><button class="details-close" onclick="closeDetails()">×</button></div><div id="detailsContent"></div></div>
 </div>
 
 <script>
+"use strict";
 const API="https://script.google.com/macros/s/AKfycbzQf116DzhtCwAtJP4nJXU0KW-_sTtveJdn_RgeRst5B8V1qWf3agK8egZN6yLhXZTL/exec";
 const WHATSAPP="916206819452";
 let products=[],cart=[],category="All";
-
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function getField(obj,names){for(const n of names){const k=Object.keys(obj||{}).find(x=>x.toLowerCase()===n.toLowerCase());if(k&&obj[k]!==null&&obj[k]!==undefined&&String(obj[k]).trim()!=="")return obj[k];}return "";}
+function imageUrl(value){
+ let u=String(value||"").trim(); if(!u)return "https://placehold.co/600x450?text=DEAL+INDIA";
+ const m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/i)||u.match(/[?&]id=([^&]+)/i);
+ if(m)return "https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1200";
+ return u;
+}
 function normalizeProduct(raw){
-  const p = raw || {};
-  const pick = (...keys) => {
-    for (const key of keys) {
-      const found = Object.keys(p).find(k => k.toLowerCase() === key.toLowerCase());
-      if (found && p[found] !== null && p[found] !== undefined && String(p[found]).trim() !== "") return p[found];
-    }
-    return "";
-  };
-  return {
-    ...p,
-    Name: String(pick("Name", "name", "Product Name", "productName")),
-    Category: String(pick("Category", "category")),
-    Price: Number(pick("Price", "price")) || 0,
-    OldPrice: Number(pick("OldPrice", "oldPrice", "MRP", "mrp")) || 0,
-    Image: String(pick("Image", "image", "Image URL", "imageUrl")),
-    ProductID: String(pick("ProductID", "productId", "id", "ID")),
-    Stock: pick("Stock", "stock") === "" ? "" : Number(pick("Stock", "stock")),
-    Description: pick("Description", "description"),
-    Details: pick("Details", "details"),
-    Specification: pick("Specification", "specification"),
-    Warranty: pick("Warranty", "warranty")
-  };
+ const p=raw||{};
+ return {...p,
+  ProductID:String(getField(p,["ProductID","productid","id"])),
+  Name:String(getField(p,["Name","Product Name","name"])),
+  Category:String(getField(p,["Category","category"])),
+  Price:Number(getField(p,["Price","price"]))||0,
+  OldPrice:Number(getField(p,["OldPrice","old price","oldprice","MRP"]))||0,
+  Image:String(getField(p,["Image","image"])),
+  Stock:getField(p,["Stock","stock"]),
+  Details:getField(p,["Details","details"]),
+  Specification:getField(p,["Specification","specification"]),
+  Warranty:getField(p,["Warranty","warranty"]),
+  Description:getField(p,["Description","description"])
+ };
 }
 async function loadProducts(){
-  const box = document.getElementById("products");
-  box.innerHTML = '<div class="loading">Products लोड हो रहे हैं...</div>';
-  try {
-    const response = await fetch(API + "?action=products", {cache:"no-store"});
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    const result = await response.json();
-    if ((result.success === true || result.ok === true) && Array.isArray(result.products)) {
-      products = result.products.map(normalizeProduct).filter(p => p.Name);
-      renderProducts();
-    } else {
-      throw new Error(result.message || "API से products नहीं मिले");
-    }
-  } catch (e) {
-    box.innerHTML = '<p>Products लोड नहीं हुए। Apps Script Web App URL और deployment जाँचें।</p>';
-    console.error("Deal India loadProducts error:", e);
-  }
-}
-function safe(s){
-return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function imageUrl(value){
-const u=String(value||"").trim();
-if(!u)return "https://placehold.co/600x450?text=DEAL+INDIA";
-if(u.includes("drive.google.com/file/d/")){
-const m=u.match(/\/file\/d\/([^/]+)/);
-if(m)return "https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1200";
-}
-return u;
+ const box=document.getElementById("products");
+ box.innerHTML='<div class="loading">Products लोड हो रहे हैं...</div>';
+ try{
+  // Apps Script already returns {success:true, products:[...]} at the base URL.
+  const response=await fetch(API,{method:"GET",cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const result=await response.json();
+  if(result.success===true&&Array.isArray(result.products)){
+   products=result.products.map(normalizeProduct).filter(p=>p.Name);
+   renderProducts();
+  }else throw new Error(result.message||"Products response नहीं मिला");
+ }catch(err){
+  console.error("Products loading error:",err);
+  box.innerHTML='<p style="padding:15px">Products लोड नहीं हुए। कृपया थोड़ी देर बाद Refresh करें।</p>';
+ }
 }
 function getVisibleProducts(){
-  const search = document.getElementById("search").value.toLowerCase().trim();
-  return products.filter(p => p.Name.toLowerCase().includes(search) &&
-    (category === "All" || p.Category.toLowerCase() === category.toLowerCase()));
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ return products.filter(p=>p.Name.toLowerCase().includes(q)&&(category==="All"||p.Category.toLowerCase()===category.toLowerCase()));
 }
 function renderProducts(){
-  const list = getVisibleProducts();
-  document.getElementById("products").innerHTML = list.length ? list.map((p,i) => {
-    const price = Number(p.Price) || 0, old = Number(p.OldPrice) || 0;
-    const discount = old > price ? Math.round((old-price)/old*100) : 0;
-    const src = imageUrl(p.Image);
-    return `<div class="card">
-      <img src="${safe(src)}" alt="${safe(p.Name)}" loading="lazy" onclick="openImageViewer(${i})" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Image+Not+Available';this.style.cursor='default';this.removeAttribute('onclick')">
-      <h3>${safe(p.Name)}</h3><div class="price">₹${price}<span class="old">${old?'₹'+old:''}</span></div>
-      <p class="discount">${discount?discount+'% OFF':''}</p>
-      <button class="details-btn" onclick="openDetails(${i})">SPECIFICATION DETAILS</button>
-      <button class="btn" onclick="addCart(${i})">ADD TO CART</button>
-    </div>`;
-  }).join("") : "<p>कोई सामान नहीं मिला।</p>";
+ const list=getVisibleProducts(),box=document.getElementById("products");
+ if(!list.length){box.innerHTML=products.length?"<p>कोई सामान नहीं मिला।</p>":"<p>अभी कोई Product उपलब्ध नहीं है।</p>";return;}
+ box.innerHTML=list.map((p,i)=>{
+  const old=Number(p.OldPrice)||0,price=Number(p.Price)||0,off=old>price?Math.round((old-price)/old*100):0;
+  return `<div class="card">
+   <img src="${safe(imageUrl(p.Image))}" alt="${safe(p.Name)}" loading="lazy" onclick="openImageViewer(${i})" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Image+Not+Available';this.style.cursor='default'">
+   <h3>${safe(p.Name)}</h3><div class="price">₹${price}<span class="old">${old?'₹'+old:''}</span></div>
+   <p class="discount">${off?off+'% OFF':''}</p>
+   <button class="details-btn" onclick="openDetails(${i})">SPECIFICATION DETAILS</button>
+   <button class="btn" onclick="addCart(${i})">ADD TO CART</button>
+  </div>`;
+ }).join("");
 }
-function setCategory(c){category=c;renderProducts()}
-function addCart(index){
-  const p = getVisibleProducts()[index];
-  if (!p) return;
-  if (p.Stock !== "" && Number(p.Stock) <= 0) { alert("यह सामान अभी उपलब्ध नहीं है।"); return; }
-  cart.push(p); updateCount(); alert("सामान Cart में जुड़ गया!");
+function setCategory(c){category=c;renderProducts();}
+function openDetails(i){
+ const p=getVisibleProducts()[i];if(!p)return;
+ document.getElementById("detailsTitle").textContent=p.Name;
+ const fields=[["Description",p.Description],["Details",p.Details],["Specification",p.Specification],["Warranty",p.Warranty]];
+ document.getElementById("detailsContent").innerHTML=fields.map(([k,v])=>`<div class="detail-row"><b>${k}</b>${v?safe(v).replace(/\n/g,"<br>"):"जानकारी उपलब्ध नहीं है।"}</div>`).join("");
+ document.getElementById("detailsModal").classList.add("open");document.body.style.overflow="hidden";
 }
-function updateCount(){document.getElementById("count").innerText=cart.length}
-function openCart(){
-document.getElementById("cartPanel").style.display="block";document.getElementById("checkoutPanel").style.display="none";
-document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>`<div class="item"><span>${safe(p.Name)} - ₹${Number(p.Price)}</span><button onclick="removeItem(${i})">Remove</button></div>`).join(""):"आपका Cart खाली है।";
-document.getElementById("total").innerText=cart.reduce((s,p)=>s+(Number(p.Price)||0),0);
-document.getElementById("cartPanel").scrollIntoView({behavior:"smooth"});
+function closeDetails(){document.getElementById("detailsModal").classList.remove("open");document.body.style.overflow="";}
+let viewerImages=[],viewerIndex=0,zoomScale=1,startX=0,startY=0,pinchStart=0,pinchScale=1;
+function getPhotos(p){
+ const out=[];
+ ["Image","image2","image3"].forEach(k=>{const v=getField(p,[k]);if(v){const src=imageUrl(v);if(!out.some(x=>x.src===src))out.push({src,name:p.Name});}});
+ return out.length?out:[{src:"https://placehold.co/600x450?text=DEAL+INDIA",name:p.Name}];
 }
-function removeItem(i){cart.splice(i,1);updateCount();openCart()}
-function closePanels(){document.getElementById("cartPanel").style.display="none";document.getElementById("checkoutPanel").style.display="none"}
-function showCheckout(){
-if(!cart.length){alert("पहले सामान Cart में जोड़ें");return}
-document.getElementById("checkoutPanel").style.display="block";document.getElementById("checkoutPanel").scrollIntoView({behavior:"smooth"});
-}
-
-/* Product specification/details popup */
-function getField(obj, names){
-  for(const name of names){
-    const key=Object.keys(obj||{}).find(k=>k.toLowerCase()===name.toLowerCase());
-    if(key && obj[key]!==undefined && String(obj[key]).trim()!=="") return obj[key];
-  }
-  return "";
-}
-function openDetails(index){
-  const p = getVisibleProducts()[index]; if(!p)return;
-  document.getElementById("detailsTitle").textContent=p.Name||"Product Details";
-  const rows=[
-    ["Description",getField(p,["Description","description"])],
-    ["Details",getField(p,["Details","details"])],
-    ["Specification",getField(p,["Specification","specification"])],
-    ["Warranty",getField(p,["Warranty","warranty"])]
-  ];
-  document.getElementById("detailsContent").innerHTML=rows.map(([label,value])=>
-    `<div class="detail-row"><b>${safe(label)}</b>${value?safe(value).replace(/\n/g,"<br>"):"जानकारी उपलब्ध नहीं है।"}</div>`
-  ).join("");
-  document.getElementById("detailsModal").classList.add("open");
-  document.body.style.overflow="hidden";
-}
-function closeDetails(){
-  document.getElementById("detailsModal").classList.remove("open");
-  document.body.style.overflow="";
-}
-document.getElementById("detailsModal").addEventListener("click",e=>{
-  if(e.target.id==="detailsModal")closeDetails();
-});
-
-/* Full-screen image viewer: multiple product photos + touch zoom */
-let viewerImages=[],viewerIndex=0,zoomScale=1,touchStartX=0,touchStartY=0,lastTap=0;
-let pinchStartDistance=0,pinchStartScale=1;
-function productPhotoList(p){
-  const photos=[];
-  const keys=Object.keys(p||{});
-  keys.forEach(k=>{
-    if(/^image(?:\s*\d+)?$/i.test(k) && String(p[k]||"").trim()){
-      const src=imageUrl(p[k]);
-      if(!photos.some(x=>x.src===src))photos.push({src,name:p.Name||"Product image"});
-    }
-  });
-  if(!photos.length && p.Image)photos.push({src:imageUrl(p.Image),name:p.Name||"Product image"});
-  return photos.length?photos:[{src:"https://placehold.co/600x450?text=DEAL+INDIA",name:p.Name||"Product image"}];
-}
-function openImageViewer(index){
-  const p = getVisibleProducts()[index]; if(!p)return;
-  viewerImages=productPhotoList(p);viewerIndex=0;resetZoom();showViewerImage();
-  document.getElementById("imageViewer").classList.add("open");
-  document.body.style.overflow="hidden";
+function openImageViewer(i){
+ const p=getVisibleProducts()[i];if(!p)return;
+ viewerImages=getPhotos(p);viewerIndex=0;document.getElementById("imageViewer").classList.add("open");document.body.style.overflow="hidden";showViewerImage();
 }
 function showViewerImage(){
-  const img=document.getElementById("viewerImage"),item=viewerImages[viewerIndex];
-  img.src=item.src;img.alt=item.name||"Product image";resetZoom();
-  document.getElementById("viewerCounter").textContent=(viewerIndex+1)+" / "+viewerImages.length;
-  document.querySelector(".viewer-prev").style.display=viewerImages.length>1?"block":"none";
-  document.querySelector(".viewer-next").style.display=viewerImages.length>1?"block":"none";
+ const img=document.getElementById("viewerImage");img.src=viewerImages[viewerIndex].src;img.alt=viewerImages[viewerIndex].name||"Product";
+ resetZoom();document.getElementById("viewerCounter").textContent=(viewerIndex+1)+" / "+viewerImages.length;
+ document.querySelector(".viewer-prev").style.display=viewerImages.length>1?"block":"none";
+ document.querySelector(".viewer-next").style.display=viewerImages.length>1?"block":"none";
 }
-function closeImageViewer(){
-  document.getElementById("imageViewer").classList.remove("open");
-  document.body.style.overflow="";resetZoom();
-}
-function changeViewerImage(step){
-  if(!viewerImages.length)return;
-  viewerIndex=(viewerIndex+step+viewerImages.length)%viewerImages.length;showViewerImage();
-}
-function applyZoom(){document.getElementById("viewerImage").style.transform=`scale(${zoomScale})`;}
-function changeZoom(step){zoomScale=Math.max(1,Math.min(4,zoomScale+step));applyZoom();}
-function resetZoom(){zoomScale=1;const img=document.getElementById("viewerImage");if(img)img.style.transform="scale(1)";}
-function toggleImageZoom(){zoomScale=zoomScale>1?1:2;applyZoom();}
-function touchDistance(touches){
-  const dx=touches[0].clientX-touches[1].clientX,dy=touches[0].clientY-touches[1].clientY;
-  return Math.sqrt(dx*dx+dy*dy);
-}
-const viewer=document.getElementById("imageViewer");
-const viewerImg=document.getElementById("viewerImage");
+function closeImageViewer(){document.getElementById("imageViewer").classList.remove("open");document.body.style.overflow="";resetZoom();}
+function changeViewerImage(n){if(!viewerImages.length)return;viewerIndex=(viewerIndex+n+viewerImages.length)%viewerImages.length;showViewerImage();}
+function applyZoom(){document.getElementById("viewerImage").style.transform="scale("+zoomScale+")";}
+function changeZoom(n){zoomScale=Math.max(1,Math.min(4,zoomScale+n));applyZoom();}
+function resetZoom(){zoomScale=1;const im=document.getElementById("viewerImage");if(im)im.style.transform="scale(1)";}
+const viewer=document.getElementById("imageViewer"),viewerImg=document.getElementById("viewerImage");
 viewer.addEventListener("click",e=>{if(e.target===viewer)closeImageViewer();});
-viewerImg.addEventListener("click",()=>{
-  const now=Date.now();
-  if(now-lastTap<320)toggleImageZoom();
-  lastTap=now;
+viewerImg.addEventListener("dblclick",()=>{zoomScale=zoomScale===1?2:1;applyZoom();});
+function distance(t){const dx=t[0].clientX-t[1].clientX,dy=t[0].clientY-t[1].clientY;return Math.hypot(dx,dy);}
+viewer.addEventListener("touchstart",e=>{if(e.touches.length===2){pinchStart=distance(e.touches);pinchScale=zoomScale;}else if(e.touches.length===1){startX=e.touches[0].clientX;startY=e.touches[0].clientY;}},{passive:true});
+viewer.addEventListener("touchmove",e=>{if(e.touches.length===2){e.preventDefault();zoomScale=Math.max(1,Math.min(4,pinchScale*distance(e.touches)/Math.max(1,pinchStart)));applyZoom();}},{passive:false});
+viewer.addEventListener("touchend",e=>{if(e.changedTouches.length===1&&zoomScale===1){const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy))changeViewerImage(dx<0?1:-1);}},{passive:true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeImageViewer();closeDetails();}if(document.getElementById("imageViewer").classList.contains("open")){if(e.key==="ArrowRight")changeViewerImage(1);if(e.key==="ArrowLeft")changeViewerImage(-1);}});
+document.getElementById("detailsModal").addEventListener("click",e=>{if(e.target.id==="detailsModal")closeDetails();});
+function addCart(i){const p=getVisibleProducts()[i];if(!p)return;if(p.Stock!==""&&Number(p.Stock)<=0){alert("यह सामान अभी उपलब्ध नहीं है।");return;}cart.push(p);updateCount();alert("सामान Cart में जुड़ गया!");}
+function updateCount(){document.getElementById("count").textContent=cart.length;}
+function openCart(){
+ document.getElementById("cartPanel").style.display="block";document.getElementById("checkoutPanel").style.display="none";
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>`<div class="item"><span>${safe(p.Name)} - ₹${Number(p.Price)||0}</span><button onclick="removeItem(${i})">Remove</button></div>`).join(""):"आपका Cart खाली है।";
+ document.getElementById("total").textContent=cart.reduce((s,p)=>s+(Number(p.Price)||0),0);
+ document.getElementById("cartPanel").scrollIntoView({behavior:"smooth"});
+}
+function removeItem(i){cart.splice(i,1);updateCount();openCart();}
+function closePanels(){document.getElementById("cartPanel").style.display="none";document.getElementById("checkoutPanel").style.display="none";}
+function showCheckout(){if(!cart.length){alert("पहले सामान Cart में जोड़ें");return;}document.getElementById("checkoutPanel").style.display="block";document.getElementById("checkoutPanel").scrollIntoView({behavior:"smooth"});}
+document.getElementById("orderForm").addEventListener("submit",async function(e){
+ e.preventDefault();if(!cart.length){alert("Cart खाली है");return;}
+ const btn=this.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent="ORDER PROCESSING...";
+ const order={Customer:document.getElementById("customer").value,Mobile:document.getElementById("mobile").value,Address:document.getElementById("address").value,City:document.getElementById("city").value,State:document.getElementById("state").value,PIN:document.getElementById("pin").value,Product:cart.map(p=>p.Name).join(", "),Amount:cart.reduce((s,p)=>s+(Number(p.Price)||0),0)};
+ const message="DEAL INDIA NEW COD ORDER\nCustomer: "+order.Customer+"\nMobile: "+order.Mobile+"\nAddress: "+order.Address+"\nCity: "+order.City+"\nState: "+order.State+"\nPIN: "+order.PIN+"\nProducts: "+order.Product+"\nTotal: Rs."+order.Amount+"\nPayment: Cash on Delivery";
+ try{
+  await fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(order)});
+  alert("ऑर्डर अनुरोध भेज दिया गया है। WhatsApp पर खुलने वाले मैसेज को Send करें।");
+  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_blank");
+  cart=[];updateCount();this.reset();closePanels();
+ }catch(err){console.error("Order submit error:",err);alert("ऑर्डर भेजने में समस्या हुई। कृपया WhatsApp से संपर्क करें।");}
+ finally{btn.disabled=false;btn.textContent="CONFIRM COD ORDER";}
 });
-viewer.addEventListener("touchstart",e=>{
-  if(e.touches.length===2){pinchStartDistance=touchDistance(e.touches);pinchStartScale=zoomScale;}
-  else if(e.touches.length===1){touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY;}
-},{passive:true});
-viewer.addEventListener("touchmove",e=>{
-  if(e.touches.length===2){
-    e.preventDefault();
-    const ratio=touchDistance(e.touches)/Math.max(1,pinchStartDistance);
-    zoomScale=Math.max(1,Math.min(4,pinchStartScale*ratio));applyZoom();
-  }
-},{passive:false});
-viewer.addEventListener("touchend",e=>{
-  if(e.changedTouches.length===1 && zoomScale===1){
-    const dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;
-    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy))changeViewerImage(dx<0?1:-1);
-  }
-},{passive:true});
-document.addEventListener("keydown",e=>{
-  if(!viewer.classList.contains("open"))return;
-  if(e.key==="Escape")closeImageViewer();
-  if(e.key==="ArrowRight")changeViewerImage(1);
-  if(e.key==="ArrowLeft")changeViewerImage(-1);
-});
-
-document.getElementById("orderForm").addEventListener("submit", async function(e){
-  e.preventDefault();
-  if(!cart.length){alert("Cart खाली है");return;}
-  const btn=this.querySelector('button[type="submit"]');
-  btn.disabled=true; btn.innerText="ORDER PROCESSING...";
-  const customer
+loadProducts();
+</script>
+</body>
+</html>
