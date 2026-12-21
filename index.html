@@ -157,19 +157,47 @@ const API="https://script.google.com/macros/s/AKfycbzQf116DzhtCwAtJP4nJXU0KW-_sT
 const WHATSAPP="916206819452";
 let products=[],cart=[],category="All";
 
+function normalizeProduct(raw){
+  const p = raw || {};
+  const pick = (...keys) => {
+    for (const key of keys) {
+      const found = Object.keys(p).find(k => k.toLowerCase() === key.toLowerCase());
+      if (found && p[found] !== null && p[found] !== undefined && String(p[found]).trim() !== "") return p[found];
+    }
+    return "";
+  };
+  return {
+    ...p,
+    Name: String(pick("Name", "name", "Product Name", "productName")),
+    Category: String(pick("Category", "category")),
+    Price: Number(pick("Price", "price")) || 0,
+    OldPrice: Number(pick("OldPrice", "oldPrice", "MRP", "mrp")) || 0,
+    Image: String(pick("Image", "image", "Image URL", "imageUrl")),
+    ProductID: String(pick("ProductID", "productId", "id", "ID")),
+    Stock: pick("Stock", "stock") === "" ? "" : Number(pick("Stock", "stock")),
+    Description: pick("Description", "description"),
+    Details: pick("Details", "details"),
+    Specification: pick("Specification", "specification"),
+    Warranty: pick("Warranty", "warranty")
+  };
+}
 async function loadProducts(){
-try{
-const response=await fetch(API);
-const result=await response.json();
-if(result.success && Array.isArray(result.products)){
-products=result.products.filter(p=>p.Name);
-renderProducts();
-}else{
-document.getElementById("products").innerHTML="<p>अभी कोई Product उपलब्ध नहीं है।</p>";
-}
-}catch(e){
-document.getElementById("products").innerHTML="<p>Products लोड नहीं हुए। Database connection जाँचें।</p>";
-}
+  const box = document.getElementById("products");
+  box.innerHTML = '<div class="loading">Products लोड हो रहे हैं...</div>';
+  try {
+    const response = await fetch(API + "?action=products", {cache:"no-store"});
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const result = await response.json();
+    if ((result.success === true || result.ok === true) && Array.isArray(result.products)) {
+      products = result.products.map(normalizeProduct).filter(p => p.Name);
+      renderProducts();
+    } else {
+      throw new Error(result.message || "API से products नहीं मिले");
+    }
+  } catch (e) {
+    box.innerHTML = '<p>Products लोड नहीं हुए। Apps Script Web App URL और deployment जाँचें।</p>';
+    console.error("Deal India loadProducts error:", e);
+  }
 }
 function safe(s){
 return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -183,27 +211,32 @@ if(m)return "https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1200";
 }
 return u;
 }
+function getVisibleProducts(){
+  const search = document.getElementById("search").value.toLowerCase().trim();
+  return products.filter(p => p.Name.toLowerCase().includes(search) &&
+    (category === "All" || p.Category.toLowerCase() === category.toLowerCase()));
+}
 function renderProducts(){
-const search=document.getElementById("search").value.toLowerCase();
-const list=products.filter(p=>String(p.Name).toLowerCase().includes(search)&&(category==="All"||String(p.Category).toLowerCase()===category.toLowerCase()));
-document.getElementById("products").innerHTML=list.length?list.map((p,i)=>{
-const price=Number(p.Price)||0,old=Number(p.OldPrice)||0;
-const discount=old>price?Math.round((old-price)/old*100):0;
-const src=imageUrl(p.Image);
-return `<div class="card">
-<img src="${safe(src)}" alt="${safe(p.Name)}" loading="lazy" data-product-index="${i}" onclick="openImageViewer(${i})" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Image+Not+Available';this.style.cursor='default';this.removeAttribute('onclick')">
-<h3>${safe(p.Name)}</h3><div class="price">₹${price}<span class="old">${old?'₹'+old:''}</span></div>
-<p class="discount">${discount?discount+'% OFF':''}</p>
-<button class="details-btn" onclick="openDetails(${i})">SPECIFICATION DETAILS</button>
-<button class="btn" onclick="addCart('${safe(String(p.ProductID))}')">ADD TO CART</button>
-</div>`;
-}).join(""):"<p>कोई सामान नहीं मिला।</p>";
+  const list = getVisibleProducts();
+  document.getElementById("products").innerHTML = list.length ? list.map((p,i) => {
+    const price = Number(p.Price) || 0, old = Number(p.OldPrice) || 0;
+    const discount = old > price ? Math.round((old-price)/old*100) : 0;
+    const src = imageUrl(p.Image);
+    return `<div class="card">
+      <img src="${safe(src)}" alt="${safe(p.Name)}" loading="lazy" onclick="openImageViewer(${i})" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Image+Not+Available';this.style.cursor='default';this.removeAttribute('onclick')">
+      <h3>${safe(p.Name)}</h3><div class="price">₹${price}<span class="old">${old?'₹'+old:''}</span></div>
+      <p class="discount">${discount?discount+'% OFF':''}</p>
+      <button class="details-btn" onclick="openDetails(${i})">SPECIFICATION DETAILS</button>
+      <button class="btn" onclick="addCart(${i})">ADD TO CART</button>
+    </div>`;
+  }).join("") : "<p>कोई सामान नहीं मिला।</p>";
 }
 function setCategory(c){category=c;renderProducts()}
-function addCart(id){
-const p=products.find(x=>String(x.ProductID)===String(id));if(!p)return;
-if(Number(p.Stock)<=0){alert("यह सामान अभी उपलब्ध नहीं है।");return}
-cart.push(p);updateCount();alert("सामान Cart में जुड़ गया!");
+function addCart(index){
+  const p = getVisibleProducts()[index];
+  if (!p) return;
+  if (p.Stock !== "" && Number(p.Stock) <= 0) { alert("यह सामान अभी उपलब्ध नहीं है।"); return; }
+  cart.push(p); updateCount(); alert("सामान Cart में जुड़ गया!");
 }
 function updateCount(){document.getElementById("count").innerText=cart.length}
 function openCart(){
@@ -228,9 +261,7 @@ function getField(obj, names){
   return "";
 }
 function openDetails(index){
-  const search=document.getElementById("search").value.toLowerCase();
-  const visible=products.filter(p=>String(p.Name).toLowerCase().includes(search)&&(category==="All"||String(p.Category).toLowerCase()===category.toLowerCase()));
-  const p=visible[index]; if(!p)return;
+  const p = getVisibleProducts()[index]; if(!p)return;
   document.getElementById("detailsTitle").textContent=p.Name||"Product Details";
   const rows=[
     ["Description",getField(p,["Description","description"])],
@@ -259,7 +290,7 @@ function productPhotoList(p){
   const photos=[];
   const keys=Object.keys(p||{});
   keys.forEach(k=>{
-    if(/^(image|image\d+)$/i.test(k) && String(p[k]||"").trim()){
+    if(/^image(?:\s*\d+)?$/i.test(k) && String(p[k]||"").trim()){
       const src=imageUrl(p[k]);
       if(!photos.some(x=>x.src===src))photos.push({src,name:p.Name||"Product image"});
     }
@@ -268,9 +299,7 @@ function productPhotoList(p){
   return photos.length?photos:[{src:"https://placehold.co/600x450?text=DEAL+INDIA",name:p.Name||"Product image"}];
 }
 function openImageViewer(index){
-  const search=document.getElementById("search").value.toLowerCase();
-  const visible=products.filter(p=>String(p.Name).toLowerCase().includes(search)&&(category==="All"||String(p.Category).toLowerCase()===category.toLowerCase()));
-  const p=visible[index]; if(!p)return;
+  const p = getVisibleProducts()[index]; if(!p)return;
   viewerImages=productPhotoList(p);viewerIndex=0;resetZoom();showViewerImage();
   document.getElementById("imageViewer").classList.add("open");
   document.body.style.overflow="hidden";
@@ -330,19 +359,9 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft")changeViewerImage(-1);
 });
 
-document.getElementById("orderForm").addEventListener("submit",async function(e){
-e.preventDefault();if(!cart.length){alert("Cart खाली है");return}
-const btn=this.querySelector('button[type="submit"]');btn.disabled=true;btn.innerText="ORDER PROCESSING...";
-const order={
-Customer:document.getElementById("customer").value,Mobile:document.getElementById("mobile").value,
-Address:document.getElementById("address").value,City:document.getElementById("city").value,
-State:document.getElementById("state").value,PIN:document.getElementById("pin").value,
-Product:cart.map(p=>p.Name).join(", "),Amount:cart.reduce((s,p)=>s+(Number(p.Price)||0),0)
-};
-try{
-const message="DEAL INDIA NEW COD ORDER\n"+"Customer: "+order.Customer+"\n"+"Mobile: "+order.Mobile+"\n"+"Address: "+order.Address+"\n"+"City: "+order.City+"\n"+"State: "+order.State+"\n"+"PIN: "+order.PIN+"\n"+"Products: "+order.Product+"\n"+"Total: Rs."+order.Amount+"\n"+"Payment: Cash on Delivery";
-await fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(order)});
-alert("ऑर्डर अनुरोध भेज दिया गया है। WhatsApp पर खुलने वाले मैसेज को Send करें।");
-window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_blank");
-cart=[];updateCount();this.reset();closePanels();
-}catch(error){alert("ऑर्डर भेजने में समस्या हुई। कृपया WhatsApp से संपर्क 
+document.getElementById("orderForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  if(!cart.length){alert("Cart खाली है");return;}
+  const btn=this.querySelector('button[type="submit"]');
+  btn.disabled=true; btn.innerText="ORDER PROCESSING...";
+  const customer
